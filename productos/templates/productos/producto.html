@@ -2,24 +2,587 @@
 {% load static %}
 
 {% block content %}
+<style>
+    .container-principal {
+    width: 220px;
+    height: 480px; /* Altura fija */
+    background-color: #f2f2f2;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Para distribuir mejor */
+    transition: transform 0.2s ease;
+    }
+    .container-principal:hover {
+    transform: scale(1.03);
+    }
+    .container-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 6px; /* Ajusta este valor para más o menos separación */
+    }
+    .name-produc {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 3px 0;
+    color: #333;
+    }
+    .desc-produc {
+    font-size: 14px;
+    color: #666;
+    margin: 3px 0;
+    
+    }
+    .price-produc {
+    font-size: 16px;
+    font-weight: bold;
+    color: #0a7d23;
+    margin: 10px 0;
+    }
+    .img-produc {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    }
+    .btn-comprar {
+    width: 120px;
+    height: 40px;
+    background-color: #0a7d23;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+    line-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.btn-comprar:hover {
+    background-color: #056619;
+}
+
+.btn-comprar i {
+    color: white;
+}
+
+    .carrito-icono {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #0a7d23;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 1001;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.carrito-dropdown {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 330px;
+    max-height: 420px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    overflow-y: auto;
+    z-index: 1000;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.carrito-dropdown h4 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 20px;
+    color: #0a7d23;
+    font-weight: bold;
+}
+
+.carrito-dropdown table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.carrito-dropdown tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+
+.carrito-dropdown th,
+.carrito-dropdown td {
+    font-size: 14px;
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.carrito-dropdown th {
+    background-color: #f2f2f2;
+    color: #333;
+    font-weight: 600;
+}
+
+.carrito-dropdown .cantidad-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.carrito-dropdown .cantidad-control a {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    background-color: #0a7d23;
+    color: white;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.carrito-dropdown .cantidad-control a:hover {
+    background-color: #056619;
+}
+
+.carrito-dropdown .btn-danger {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #c62828;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.carrito-dropdown .btn-danger:hover {
+    background-color: #b71c1c;
+}
+
+
+.contador-carrito {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 1002;
+}
+.btn-leer-mas {
+    background-color: #0a7d23;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.3s ease;
+}
+.btn-leer-mas:hover {
+    background-color: #056619;
+}
+.carrito-dropdown .btn-finalizar {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #0a7d23;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.carrito-dropdown .btn-finalizar:hover {
+    background-color: #056619;
+}
+.carrito-icono:hover {
+    transform: scale(1.1);
+    background-color: #056619;
+}
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 25px;
+    padding: 2px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.search-box form {
+    display: flex;
+    align-items: center;
+    border-radius: 25px;
+    padding: 2px 8px;
+    background-color: #fff;
+    width: 100%;
+    transition: box-shadow 0.3s ease;
+}
+
+.search-box form:hover {
+    box-shadow: 0 0 8px rgba(10, 125, 35, 0.3);
+}
+
+.search-box input[type="text"] {
+    border: none;
+    outline: none;
+    padding: 0;
+    font-size: 14px;
+    width: 100%;
+    border-radius: 25px;
+    background-color: transparent;
+    line-height: 10px;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #0a7d23;
+    padding-left: 8px;
+}
+
+.search-box i.fa-search {
+    color: #0a7d23;
+    font-size: 18px;
+}
+
+
+
+.iconos-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.iconos-header a,
+.iconos-header a i {
+    color: white;
+    text-decoration: none;
+    
+}
+.iconos-header i {
+    font-size: 30px; /* Puedes ajustar el tamaño según necesites */
+}
+
+
+.user-menu {
+    position: relative;
+}
+
+.menu-desplegable {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 30px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 150px;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-desplegable a {
+    display: block;
+    text-decoration: none;
+    padding: 8px;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+}
+
+.menu-desplegable a:last-child {
+    border-bottom: none;
+}
+
+.menu-desplegable a:hover {
+    background-color: #ddd;
+}
+.logo-img {
+    height: 60px; 
+    width: auto; 
+}
+.btn-leer-mas i {
+  transition: transform 0.3s ease;
+}
+
+.btn-leer-mas:hover i {
+  transform: rotate(180deg);
+}
+.btn-whatsapp {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    z-index: 1001;
+    background-color: #25D366;
+    color: white;
+    font-size: 26px;
+    padding: 14px 16px;
+    border-radius: 50%;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+    transform: scale(1.1);
+}
+
+
+@media (max-width: 768px) {
+    /* NAVBAR */
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .logo-img {
+        height: 50px;
+        margin-bottom: 10px;
+    }
+
+    .search-box {
+        width: 90%;
+        margin: 10px 0;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-links a {
+        padding: 8px 0;
+    }
+
+    .iconos-header {
+        margin-top: 10px;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* PRODUCTOS */
+    .Productos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container-produc {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+
+    .container-principal {
+        width: 100%;
+        height: auto;
+    }
+
+    .img-produc {
+        width: 150px;
+        height: 150px;
+    }
+
+    .desc-produc {
+        font-size: 13px;
+    }
+
+    .btn-leer-mas {
+        width: 100%;
+    }
+
+    /* CARRITO */
+    .carrito-dropdown {
+        width: 90%;
+        right: 5%;
+        bottom: 90px;
+        padding: 15px;
+    }
+
+    .carrito-dropdown table {
+        font-size: 12px;
+    }
+
+    .btn-danger,
+    .btn-finalizar {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    /* WHATSAPP */
+    .btn-whatsapp {
+        bottom: 130px;
+        right: 15px;
+        padding: 12px;
+        font-size: 22px;
+    }
+
+    /* MENÚ DESPLEGABLE */
+    .menu-desplegable {
+        top: 35px;
+        right: 0;
+        font-size: 14px;
+        min-width: 130px;
+    }
+}
+@media (max-width: 480px) {
+    /* NAVBAR */
+    .navbar {
+        padding: 8px;
+    }
+
+    .logo-img {
+        height: 45px;
+    }
+
+    .search-box input[type="text"] {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .search-box button {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        padding: 6px 0;
+    }
+
+    .iconos-header {
+        gap: 10px;
+        font-size: 20px;
+    }
+
+    /* PRODUCTOS */
+    .container-principal {
+        flex-direction: column;
+        padding: 5px;
+    }
+
+    .container-produc {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .img-produc {
+        width: 120px;
+        height: 120px;
+    }
+
+    .desc-produc {
+        font-size: 12px;
+    }
+
+    .btn-leer-mas {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    /* CARRITO */
+    .carrito-dropdown {
+        padding: 10px;
+        font-size: 12px;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .carrito-dropdown table th,
+    .carrito-dropdown table td {
+        font-size: 11px;
+    }
+
+    .btn-danger,
+    .btn-finalizar {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    /* WHATSAPP */
+    .btn-whatsapp {
+        bottom: 120px;
+        right: 10px;
+        font-size: 20px;
+        padding: 10px;
+    }
+
+    /* MENÚ DESPLEGABLE */
+    .menu-desplegable {
+        font-size: 13px;
+        right: 0;
+        min-width: 120px;
+    }
+}
+
+
+</style>
 <nav class="navbar">
-    <img src='./media/uploads/products/logoPrin.png' alt="Logo">
+    <img src='/media/uploads/products/logoUsu.png' alt="Logo Los Girasoles" class="logo-img">
     <div class="search-box">
-        <input type="text" placeholder="¿Qué estás buscando?">
-        <i class="fa fa-search"></i>
+    <form method="GET" action="">  <!-- Acción vacía por ahora -->
+        <input type="text" name="q" placeholder="¿Qué estás buscando?" 
+               value="{{ buscar }}">
+        <button type="submit">
+            <i class="fa fa-search"></i>
+        </button>
+    </form>
     </div>
-    <div class="nav-links">
+   <div class="nav-links">
         {% if usuario_id %}
-            <a href="{% url 'usuarios:logout' %}">Cerrar sesión</a>
             <div class="dropdown">
                 <a href="{% url 'productos:producto' %}">Productos</a>
                 <div class="dropdown-content">
-                    <a href="#Colagenos">Colagenos</a>
-                    <a href="#Citratos">Citratos</a>
-                    <a href="#Propoleos">Propoleos</a>
-                    <a href="#Drenadores hepaticos">Drenadores hepaticos</a>
-                    <a href="#Multivitaminicos">Multivitaminicos</a>
-                    <a href="#Purgantes">Purgantes</a>
+                    <a href="{% url 'productos:producto' %}">Todos los productos</a>
+                    {% for categoria in categorias %}
+                        <a href="{% url 'productos:productos_por_categoria' categoria.id %}">{{ categoria.nombCategory }}</a>
+                    {% endfor %}
                 </div>
             </div>
         {% else %}
@@ -28,10 +591,21 @@
             <a href="{% url 'usuarios:login' %}">Iniciar sesión</a>
         {% endif %}
     </div>
-    <div class="icons">
-        <i class="fa fa-question-circle"></i>
-        <i class="fa fa-user"></i>
-        <i class="fa fa-shopping-cart"></i>
+    <div class="iconos-header">
+        <a href="{% url 'usuarios:contacto' %}">
+            <i class="fa fa-question-circle"></i>
+        </a>
+       {% if usuario_id %}
+        <div class="user-menu">
+            <i class="fa fa-user" id="userIcon"></i>
+            <div class="menu-desplegable" id="menuUsuario">
+                <a href="{% url 'usuarios:editar_perfil' %}">Editar perfil</a>
+                <a href="{% url 'usuarios:mis_pedidos' %}">Mis pedidos</a>
+                <a href="{% url 'usuarios:logout' %}">Cerrar sesión</a>
+            </div>
+        </div>
+{% endif %}
+
     </div>
 </nav>
 <section class="Productos">
@@ -41,22 +615,130 @@
                 <img class="img-produc" src="{{product.imgProduc.url}}">
                 <div class="container-info">
                     <h4 class="name-produc">{{product.nombProduc}}</h4>
-                    <h5 class="desc-produc">{{product.descripcion}}</h5>
                     <h5 class="price-produc">${{product.precio}}</h5>
-                    <button class="btn-comprar">Comprar</button>
+                    <button class="btn-leer-mas" onclick="toggleDescripcion(this)">
+                        <i class="fa fa-leaf"></i> Leer más
+                    </button>
+                    <div class="info-oculta" style="display: none;">
+                    <p class="desc-produc">{{product.descripcion}}</p>
+                    {% if usuario_id %}
+                        <a href="{% url 'productos:agregar' product.id %}" class="btn-comprar">🛒 Agregar</a>
+                    {% else %}
+                        <a href="{% url 'usuarios:login' %}?next={% url 'productos:agregar' product.id %}" class="btn-comprar">🛒 Agregar</a>
+                    {% endif %}
+
+                    </div>
                 </div>
             </div>
         </div>
+
     {% endfor %}
 </section>
+<div class="carrito-icono" id="iconoCarrito" onclick="toggleCarrito()">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="contador-carrito">{{ total_cantidad }}</span>
+</div>
+<div class="carrito-dropdown" id="carritoDropdown">
+    <table>
+        <thead>
+            <tr>
+                <th scope="row" colspan="3" class="text"><h3>🛒 Tu carrito</h3></th>
+            </tr>
+            <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if request.session.carrito %}
+            {% for key, value in request.session.carrito.items %}
+            <tr>
+                <td>{{ value.nombProduc }}</td>
+                <td>${{ value.precio }}</td>
+                <td>{{ value.cantidad }}
+                <div class="cantidad-control">
+                  <a href="{% url 'productos:agregar' key %}" class="badge btn btn-dark badge-dark">+</a>
+                  <a href="{% url 'productos:restar' key %}" class="badge btn btn-dark badge-dark">-</a>
+                </div>
+                </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="3">
+                    <div class="alert">Sin productos</div>
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+    <hr>
+    <p>Subtotal: ${{ subtotal }}</p>
+    <hr>
+    <p>IVA (19%): ${{ iva }}</p>
+    <hr>
+    <h4>Total: ${{ total }}</h4>
+    <hr>
+    <a href="{% url 'productos:checkout' %}" class="btn-finalizar">✅ Finalizar compra</a>
+    <hr>
+    <a href="{% url 'productos:limpiar' %}" class="btn btn-danger">🗑 Limpiar carrito</a>
+</div>
+
 {% endblock %}
 
 {% block footer %}
 <footer>
     <p>&copy;Página Tienda Naturista Los girasoles 2025</p>
 </footer>
+<a href="https://wa.me/573106194290" 
+   class="btn-whatsapp" 
+   target="_blank" 
+   title="¡Chatea con nosotros en WhatsApp!">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+{% endblock %}
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Mantener: Mostrar/ocultar el carrito 
+        const iconoCarrito = document.getElementById("iconoCarrito");
+        const carrito = document.getElementById("carritoDropdown");
+
+        if (iconoCarrito) {
+            iconoCarrito.addEventListener("click", function () {
+                carrito.style.display = (carrito.style.display === "block") ? "none" : "block";
+            });
+        }
+    });
+     function toggleDescripcion(button) {
+        const container = button.nextElementSibling;
+        if (container.style.display === "none") {
+            container.style.display = "block";
+            button.textContent = "Leer menos";
+        } else {
+            container.style.display = "none";
+            button.textContent = "Leer más";
+        }
+    }
+     const userIcon = document.getElementById('userIcon');
+    const menuUsuario = document.getElementById('menuUsuario');
+
+    userIcon.addEventListener('click', () => {
+        menuUsuario.style.display = menuUsuario.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Cierra el menú si se hace clic fuera de él
+    window.addEventListener('click', (e) => {
+        if (!userIcon.contains(e.target) && !menuUsuario.contains(e.target)) {
+            menuUsuario.style.display = 'none';
+        }
+    });
+
+</script>
 {% endblock %}
 
 
-<script src="{% static 'productos/JS/boton.js' %}"></script>
+
 

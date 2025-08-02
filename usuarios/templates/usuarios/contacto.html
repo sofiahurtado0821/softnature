@@ -2,6 +2,8 @@
 {% load static%}
 
 {% block content %}
+
+
     <nav class="navbar">
         <img src="/media/uploads/products/logoPrin.png" alt="Logo">
         <div class="search-box">
@@ -23,11 +25,7 @@
             </div>
             <a href="{% url 'usuarios:contacto' %}">Contactanos</a>
         </div>
-        <div class="icons">
-            <i class="fa fa-question-circle"></i>
-            <i class="fa fa-user"></i>
-            <i class="fa fa-shopping-cart"></i>
-        </div>
+        
     </nav>
     <div align="center">
         <br><br>
@@ -48,8 +46,25 @@
             <br>
             <button class="Enviar" type="submit">Enviar</button>
             <br><br>
+            <br>
+            <button type="button" class="btn-volver" onclick="history.back()">← Volver</button>
+
         </form>
-    <footer>
-        <p>&copy;Página Tienda Naturista Los girasoles 2025</p>
-    </footer>
+<style>
+    .btn-volver {
+        background: none;
+        border: none;
+        color: green;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 14px;
+        margin-top: 10px;
+        transition: color 0.3s;
+    }
+
+    .btn-volver:hover {
+        color: grey;
+    }
+</style>
 {% endblock %}
